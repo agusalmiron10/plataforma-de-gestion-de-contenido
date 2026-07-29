@@ -1,0 +1,61 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sac-os",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // Frontend estático. Si la ruta no matchea un archivo, cae al Worker.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "sac-os",
+      // Placeholder: alcanza para trabajar en local (`npm start`).
+      // Para deployar a producción, reemplazalo por el id real que
+      // devuelve `npm run db:create` — o corré `./setup.sh --remoto`.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+
+  // Archivos: videos, imágenes, PDFs. R2 no cobra egreso.
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "sac-os-media"
+    }
+  ],
+
+  // Tareas programadas. En local se disparan a mano:
+  //   curl "http://localhost:8877/cdn-cgi/handler/scheduled?cron=*/5+*+*+*+*"
+  "triggers": {
+    "crons": [
+      "*/5 * * * *",   // uptime de los sitios monitoreados
+      "0 12 * * *",    // vencimientos de dominio/SSL + limpieza
+      "0 9 * * 1"      // lunes: reporte semanal a cada cliente
+    ]
+  },
+
+  // Workers AI: captions, transcripción y repurposing.
+  // Si sacás este binding, esas funciones se desactivan solas
+  // y la app avisa en vez de romperse.
+  "ai": {
+    "binding": "AI"
+  },
+
+  "vars": {
+    // URL pública de la app. En prod: https://app.somosalcuadrado.com
+    "APP_URL": "http://localhost:8877",
+    // En "true" el magic link se devuelve en la respuesta en vez de mandarse por mail.
+    // SIEMPRE "false" en producción.
+    "DEV_MODE": "true",
+    "MAIL_FROM": "OS Agencia <no-reply@somosalcuadrado.com>"
+  }
+
+  // Secretos (se cargan con `wrangler secret put NOMBRE`, no van acá):
+  //   RESEND_API_KEY  — para enviar los magic links por mail
+}

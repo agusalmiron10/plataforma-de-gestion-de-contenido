@@ -1,0 +1,132 @@
+/* Portal del cliente. Hereda styles.css y lo pinta con la marca
+   del cliente vía --marca, que se setea desde portal.js. */
+
+.portal-body { --marca: #1c1917; background: var(--bg); }
+
+.p-header {
+  background: var(--panel); border-bottom: 1px solid var(--borde);
+  padding: 14px 28px; display: flex; align-items: center; gap: 26px;
+  position: sticky; top: 0; z-index: 10; flex-wrap: wrap;
+}
+.p-marca { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 180px; }
+.p-logo {
+  width: 38px; height: 38px; border-radius: 9px; background: var(--marca);
+  display: grid; place-items: center; color: #fff; font-weight: 600;
+  font-size: 15px; overflow: hidden; flex-shrink: 0;
+}
+.p-logo img { width: 100%; height: 100%; object-fit: contain; }
+.p-marca strong { display: block; font-size: 14.5px; font-weight: 620; letter-spacing: -.01em; }
+.p-marca span { font-size: 11.5px; color: var(--tenue); }
+
+.p-nav { display: flex; gap: 3px; }
+.p-nav a {
+  padding: 7px 13px; border-radius: 7px; text-decoration: none;
+  color: var(--suave); font-size: 13.5px; font-weight: 500;
+}
+.p-nav a:hover { background: var(--bg); color: var(--texto); }
+.p-nav a.activo { background: var(--marca); color: #fff; }
+
+.p-main { padding: 30px 28px 60px; max-width: 940px; margin: 0 auto; }
+
+.p-footer {
+  text-align: center; padding: 26px; color: var(--tenue); font-size: 12px;
+  border-top: 1px solid var(--borde);
+}
+.p-footer strong { color: var(--suave); font-weight: 600; }
+
+/* ---------- Bienvenida ---------- */
+.p-hola { margin-bottom: 26px; }
+.p-hola h1 { font-size: 23px; font-weight: 650; letter-spacing: -.025em; margin-bottom: 4px; }
+.p-hola p { color: var(--suave); font-size: 14px; }
+
+/* ---------- Tarjeta pendiente ---------- */
+.pendiente {
+  background: var(--panel); border: 1px solid var(--borde);
+  border-left: 3px solid var(--marca); border-radius: var(--radio);
+  padding: 18px 20px; margin-bottom: 11px;
+}
+.pendiente h3 { font-size: 15px; font-weight: 600; margin-bottom: 3px; }
+.pendiente .meta { font-size: 12.5px; color: var(--tenue); }
+.pendiente .acciones { display: flex; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
+
+.btn-aprobar {
+  background: var(--ok); color: #fff; border-color: var(--ok);
+}
+.btn-aprobar:hover { opacity: .9; background: var(--ok); }
+.btn-cambios { border-color: var(--alerta); color: var(--alerta); }
+.btn-cambios:hover { background: #fffbeb; }
+
+.p-vacio {
+  text-align: center; padding: 60px 24px; color: var(--tenue);
+  background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio);
+}
+.p-vacio .emoji { font-size: 30px; display: block; margin-bottom: 12px; opacity: .5; }
+
+/* ---------- Visor con comentarios anclados ---------- */
+.visor { position: relative; display: inline-block; width: 100%;
+  border-radius: 8px; overflow: hidden; background: var(--bg); }
+.visor img { width: 100%; display: block; cursor: crosshair; }
+
+.marca-comentario {
+  position: absolute; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--marca); color: #fff; border: 2px solid #fff;
+  display: grid; place-items: center; font-size: 11px; font-weight: 700;
+  transform: translate(-50%, -50%); cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.marca-comentario:hover { transform: translate(-50%, -50%) scale(1.15); }
+
+.hilo { margin-top: 18px; }
+.comentario {
+  padding: 12px 14px; border-radius: 9px; background: var(--panel);
+  border: 1px solid var(--borde); margin-bottom: 8px;
+}
+.comentario.mio { background: #f5f5f4; }
+.comentario .c-head { display: flex; justify-content: space-between;
+  align-items: baseline; margin-bottom: 5px; }
+.comentario .c-autor { font-size: 12.5px; font-weight: 600; }
+.comentario .c-fecha { font-size: 11px; color: var(--tenue); }
+.comentario .c-body { font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+.comentario .c-ancla { font-size: 11px; color: var(--marca); font-weight: 600; margin-top: 4px; }
+
+/* ---------- Versiones ---------- */
+.versiones { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 16px; }
+.versiones button {
+  padding: 6px 12px; border-radius: 7px; border: 1px solid var(--borde);
+  background: var(--panel); cursor: pointer; font-family: inherit;
+  font-size: 12.5px; font-weight: 500;
+}
+.versiones button.activa { background: var(--marca); color: #fff; border-color: var(--marca); }
+
+/* ---------- Historial de decisiones ---------- */
+.decision {
+  display: flex; align-items: center; gap: 10px; padding: 10px 0;
+  border-bottom: 1px solid var(--borde); font-size: 13px;
+}
+.decision:last-child { border-bottom: none; }
+.decision .punto { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.decision .punto.approved { background: var(--ok); }
+.decision .punto.changes_requested { background: var(--alerta); }
+
+/* ---------- Calendario del cliente ---------- */
+.p-mes { display: grid; gap: 10px; }
+.p-dia {
+  background: var(--panel); border: 1px solid var(--borde);
+  border-radius: var(--radio); padding: 14px 16px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.p-dia .fecha {
+  text-align: center; min-width: 44px; padding-top: 2px;
+}
+.p-dia .fecha .d { font-size: 19px; font-weight: 650; line-height: 1; }
+.p-dia .fecha .m { font-size: 10.5px; color: var(--tenue);
+  text-transform: uppercase; letter-spacing: .05em; }
+.p-dia .cuerpo { flex: 1; min-width: 0; }
+.p-dia h3 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.p-dia .meta { font-size: 12px; color: var(--tenue); }
+
+@media (max-width: 700px) {
+  .p-header { padding: 12px 16px; gap: 14px; }
+  .p-nav { order: 3; width: 100%; overflow-x: auto; }
+  .p-main { padding: 22px 16px 40px; }
+}

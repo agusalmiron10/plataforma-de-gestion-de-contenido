@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OS Agencia · Somos al Cuadrado</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>▪</text></svg>">
+</head>
+<body>
+
+<!-- ===== Login ===== -->
+<div id="login" class="login-wrap oculto">
+  <div class="login-card">
+    <div class="logo">S<sup>2</sup></div>
+    <h1>OS Agencia</h1>
+    <p class="sub">Ingresá tu email y te mandamos un enlace de acceso.</p>
+    <form id="form-login">
+      <input type="email" id="login-email" placeholder="tu@email.com" required autocomplete="email">
+      <button type="submit" class="btn btn-primary btn-full">Enviar enlace</button>
+    </form>
+    <div id="login-msg" class="msg oculto"></div>
+  </div>
+</div>
+
+<!-- ===== App ===== -->
+<div id="app" class="layout oculto">
+  <aside class="sidebar">
+    <div class="marca"><span class="logo-mini">S<sup>2</sup></span> OS Agencia</div>
+    <nav>
+      <a href="#/inicio"    data-nav="inicio">Inicio</a>
+      <a href="#/clientes"  data-nav="clientes">Clientes</a>
+      <a href="#/proyectos" data-nav="proyectos">Proyectos</a>
+      <a href="#/tareas"    data-nav="tareas">Tareas</a>
+      <a href="#/contenido" data-nav="contenido">Contenido</a>
+      <a href="#/entregables" data-nav="entregables">Entregables</a>
+      <a href="#/web"        data-nav="web">Web</a>
+      <a href="#/biblioteca" data-nav="biblioteca">Biblioteca</a>
+      <a href="#/notas"     data-nav="notas">Notas</a>
+      <a href="#/finanzas"  data-nav="finanzas">Finanzas</a>
+      <a href="#/analytics" data-nav="analytics">Resultados</a>
+      <a href="#/automatizaciones" data-nav="automatizaciones">Automatizaciones</a>
+    </nav>
+    <div class="usuario">
+      <div class="avatar" id="u-avatar"></div>
+      <div class="u-info">
+        <strong id="u-nombre"></strong>
+        <span id="u-rol"></span>
+      </div>
+      <button id="btn-salir" class="btn-icono" title="Salir">⏻</button>
+    </div>
+  </aside>
+
+  <main id="vista"></main>
+</div>
+
+<!-- ===== Modal ===== -->
+<div id="modal" class="modal-fondo oculto">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modal-titulo"></h2>
+      <button class="btn-icono" onclick="cerrarModal()">✕</button>
+    </div>
+    <div id="modal-cuerpo"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast oculto"></div>
+
+<script src="/app.js" type="module"></script>
+</body>
+</html>

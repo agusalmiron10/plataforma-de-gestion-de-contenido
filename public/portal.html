@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/portal.css">
+</head>
+<body class="portal-body">
+
+<!-- ===== Acceso ===== -->
+<div id="login" class="login-wrap oculto">
+  <div class="login-card">
+    <div class="logo">◈</div>
+    <h1>Tu portal</h1>
+    <p class="sub">Ingresá tu email y te mandamos un enlace de acceso.<br>No necesitás contraseña.</p>
+    <form id="form-login">
+      <input type="email" id="login-email" placeholder="tu@email.com" required autocomplete="email">
+      <button type="submit" class="btn btn-primary btn-full">Enviar enlace</button>
+    </form>
+    <div id="login-msg" class="msg oculto"></div>
+  </div>
+</div>
+
+<!-- ===== Portal ===== -->
+<div id="app" class="oculto">
+  <header class="p-header">
+    <div class="p-marca">
+      <div class="p-logo" id="p-logo"></div>
+      <div>
+        <strong id="p-cliente"></strong>
+        <span>Portal de cliente</span>
+      </div>
+    </div>
+    <nav class="p-nav">
+      <a href="#/inicio"      data-nav="inicio">Inicio</a>
+      <a href="#/contenido"   data-nav="contenido">Contenido</a>
+      <a href="#/entregables" data-nav="entregables">Entregables</a>
+      <a href="#/resultados"  data-nav="resultados">Resultados</a>
+      <a href="#/sitio"       data-nav="sitio">Tu sitio</a>
+      <a href="#/archivos"    data-nav="archivos">Archivos</a>
+      <a href="#/facturas"    data-nav="facturas">Facturación</a>
+    </nav>
+    <button id="btn-salir" class="btn">Salir</button>
+  </header>
+
+  <main id="vista" class="p-main"></main>
+
+  <footer class="p-footer">
+    Espacio de trabajo gestionado por <strong>Somos al Cuadrado</strong>
+  </footer>
+</div>
+
+<div id="modal" class="modal-fondo oculto">
+  <div class="modal">
+    <div class="modal-head">
+      <h2 id="modal-titulo"></h2>
+      <button class="btn-icono" onclick="cerrarModal()">✕</button>
+    </div>
+    <div id="modal-cuerpo"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast oculto"></div>
+
+<script src="/portal.js" type="module"></script>
+</body>
+</html>

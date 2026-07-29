@@ -1,0 +1,27 @@
+{
+  "name": "sac-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OS de Agencia — Somos al Cuadrado. Fase 0 + 1.",
+  "scripts": {
+    "setup": "bash setup.sh",
+    "start": "wrangler dev --port 8877",
+    "dev": "wrangler dev --port 8877",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create sac-os",
+    "db:init": "wrangler d1 execute sac-os --local --file=./schema.sql",
+    "db:init:remote": "wrangler d1 execute sac-os --remote --file=./schema.sql",
+    "db:seed": "wrangler d1 execute sac-os --local --file=./seed.sql",
+    "db:seed:remote": "wrangler d1 execute sac-os --remote --file=./seed.sql",
+    "check": "node scripts/check-scoped-queries.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "verify": "npm run check && npm test"
+  },
+  "dependencies": {
+    "hono": "^4.12.32"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
